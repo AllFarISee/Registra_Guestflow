@@ -124,7 +124,7 @@ export const services = [
   {
     icon: "calendar",
     title: "Registrasi Online",
-    image: "../public/images/Registrasi.png",
+    image: `${import.meta.env.BASE_URL}/images/Registrasi.png`,
     text: "Halaman pendaftaran khusus untuk acara Anda, lengkap dengan kuota dan kategori peserta.",
     points: [
       "Formulir custom (nama, instansi, jabatan, dll.)",
@@ -136,7 +136,7 @@ export const services = [
   {
     icon: "qr",
     title: "Tiket Digital & QR Code",
-    image: "../public/images/Barcode.png",
+    image: `${import.meta.env.BASE_URL}/images/Barcode.png`,
     text: "Setiap tamu mendapat tiket dengan QR unik yang sulit dipalsukan dan tidak bisa dipakai dua kali.",
     points: [
       "QR unik per peserta",
@@ -148,7 +148,7 @@ export const services = [
   {
     icon: "device",
     title: "Check-in & Scan di Lokasi",
-    image: "../public/images/Check in dan Scan.png",
+    image: `${import.meta.env.BASE_URL}/images/Check in dan Scan.png`,
     text: "Peserta masuk dalam hitungan detik. Scan lewat HP petugas, tablet, atau kiosk mandiri.",
     points: [
       "Beberapa gate sekaligus",
@@ -160,7 +160,7 @@ export const services = [
   {
     icon: "users",
     title: "Manajemen Tamu & Undangan",
-    image: "../public/images/Manajemen Tamu.png",
+    image: `${import.meta.env.BASE_URL}/images/Manajemen Tamu.png`,
     text: "Kelola semua data tamu dalam satu dashboard, dari impor daftar sampai pengaturan tempat duduk.",
     points: [
       "Impor data dari Excel/CSV",
@@ -172,7 +172,7 @@ export const services = [
   {
     icon: "mail",
     title: "Undangan & Notifikasi",
-    image: "../public/images/Undangan dan Notif.png",
+    image: `${import.meta.env.BASE_URL}/images/Undangan dan Notif.png`,
     text: "Kirim undangan, tiket, dan pengingat acara secara massal tanpa mengetik satu per satu.",
     points: [
       "Blast WhatsApp dan email",
@@ -184,7 +184,7 @@ export const services = [
   {
     icon: "chart",
     title: "Dashboard & Laporan Real-time",
-    image: "../public/images/Dashboard.png",
+    image: `${import.meta.env.BASE_URL}/images/Dashboard.png`,
     text: "Pantau jumlah pendaftar dan tamu hadir secara langsung, lalu unduh rekap setelah acara selesai.",
     points: [
       "Grafik kehadiran per jam",
@@ -196,7 +196,7 @@ export const services = [
   {
     icon: "badge",
     title: "Name Tag, ID Card & Sertifikat",
-    image: "../public/images/Nametag.png",
+    image: `${import.meta.env.BASE_URL}/images/Nametag.png`,
     text: "Cetak badge di tempat atau kirim sertifikat digital otomatis setelah peserta check-in.",
     points: [
       "Desain badge custom",
@@ -208,7 +208,7 @@ export const services = [
   {
     icon: "heart",
     title: "Tamu Pernikahan & Private Event",
-    image: "../public/images/Private Event.png",
+    image: `${import.meta.env.BASE_URL}/images/Private Event.png`,
     text: "Solusi tamu undangan resepsi dan acara privat: undangan digital, check-in, souvenir, dan ucapan.",
     points: [
       "Undangan digital dengan nama tamu",
