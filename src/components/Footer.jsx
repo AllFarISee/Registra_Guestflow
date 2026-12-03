@@ -7,7 +7,7 @@ export default function Footer() {
         <div>
           <a href="#" className="flex items-center shrink-0">
           <img
-            src="/images/Logo-Registra-White.png"
+            src={`${import.meta.env.BASE_URL}/images/Logo-Registra-White.png`}
             alt="Logo Registra"
             className="h-20 w-auto object-contain"
           />

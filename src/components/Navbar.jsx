@@ -30,7 +30,8 @@ export default function Navbar() {
 
         <a href="#" className="flex items-center shrink-0">
           <img
-            src="/images/Logo-Registra.png"
+      
+            src={`${import.meta.env.BASE_URL}/images/Logo-Registra.png`}
             alt="Logo Registra"
             className="h-35 w-40 object-contain"
           />
