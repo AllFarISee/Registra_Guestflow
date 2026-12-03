@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+/* ===== Tema (pengganti tailwind.config.js di Tailwind v4) ===== */
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-navy-950: #071638;
+  --color-navy-900: #0b1f4b;
+  --color-navy-800: #12306e;
+  --color-navy-700: #1b459b;
+
+  --color-gold-300: #ebcb6b;
+  --color-gold-400: #e0b84a;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a8841a;
+
+  --color-sky-50: #f3f7fd;
+  --color-sky-100: #e6eefa;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delay: float 7s ease-in-out 1.5s infinite;
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-fade-up: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-right: fadeRight 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-ring: pulseRing 2.2s ease-out infinite;
+  --animate-pulse-wa: pulseWa 2.2s ease-out infinite;
+  --animate-spin-slow: spinSlow 40s linear infinite;
+  --animate-gradient-shift: gradientShift 10s ease infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fadeRight {
+    0% {
+      opacity: 0;
+      transform: translateX(48px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes pulseRing {
+    0% {
+      box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 16px rgba(201, 162, 39, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(201, 162, 39, 0);
+    }
+  }
+  @keyframes pulseWa {
+    0% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 18px rgba(16, 185, 129, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+  @keyframes spinSlow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes gradientShift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+/* PERBAIKAN: pakai "clip" (bukan "hidden") agar halaman tidak bisa
+   melebar/tergeser ke samping di HP, tanpa merusak navbar sticky. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--color-navy-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(
+      110deg,
+      #a8841a 20%,
+      #f6e3a1 45%,
+      #c9a227 60%,
+      #a8841a 80%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  .scan-line {
+    animation: scan 2.6s ease-in-out infinite;
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform, opacity;
+  }
+  .reveal-up {
+    transform: translateY(36px);
+  }
+  .reveal-left {
+    transform: translateX(-44px);
+  }
+  .reveal-right {
+    transform: translateX(44px);
+  }
+  .reveal-zoom {
+    transform: scale(0.92);
+  }
+
+  /* PERBAIKAN: jarak geser dikecilkan di layar kecil */
+  @media (max-width: 640px) {
+    .reveal-left {
+      transform: translateX(-20px);
+    }
+    .reveal-right {
+      transform: translateX(20px);
+    }
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* garis penghubung yang "tergambar" saat terlihat */
+  .draw-line {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease 0.5s;
+  }
+  .is-visible .draw-line {
+    transform: scaleX(1);
+  }
+
+  /* tombol dengan kilau */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.25s ease,
+      filter 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .btn-shine:hover {
+    transform: translateY(-2px);
+  }
+  .btn-shine:active {
+    transform: scale(0.97);
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.55),
+      transparent
+    );
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%) skewX(-20deg);
+    transition: transform 0.8s ease;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+@keyframes scan {
+  0%,
+  100% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #e0b84a;
+  outline-offset: 2px;
+}
+input[type="range"] {
+  accent-color: #c9a227;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .draw-line {
+    transform: none;
+  }
+  .scan-line {
+    top: 50%;
+  }
+}
