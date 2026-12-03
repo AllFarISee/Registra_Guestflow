@@ -15,7 +15,7 @@ export default function About() {
                 aria-hidden="true"
               />
               <ImageSlot
-                src={`${import.meta.env.BASE_URL}/images/About.png`}
+                src={`${import.meta.env.BASE_URL}images/About.png`}
                 alt={`Tentang ${company.name}`}
                 className="relative h-64 w-full rounded-2xl sm:h-80 lg:h-104"
               />
